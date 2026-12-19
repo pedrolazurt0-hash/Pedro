@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#f7f8fc">
+  <title>Магазин</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div><div class="eyebrow">TELEGRAM MINI APP</div><h1>Магазин</h1><p>Выбери то, что тебе нравится</p></div>
+    <div class="avatar">S</div>
+  </header>
+  <nav class="tabs">
+    <button class="tab active" data-tab="catalog">Каталог</button>
+    <button class="tab" data-tab="reviews">Отзывы</button>
+    <button class="tab hidden" id="adminTab" data-tab="admin">Управление</button>
+  </nav>
+
+  <main>
+    <section id="catalog" class="page active">
+      <div class="section-head"><h2>Товары</h2><span id="productCount" class="muted"></span></div>
+      <div id="products" class="products"><div class="empty">Загружаем товары…</div></div>
+    </section>
+
+    <section id="reviews" class="page">
+      <div class="section-head"><h2>Отзывы покупателей</h2></div>
+      <div class="panel">
+        <h3>Оставить отзыв</h3>
+        <textarea id="reviewText" maxlength="1000" placeholder="Поделись впечатлением…"></textarea>
+        <button id="sendReview" class="primary">Опубликовать отзыв</button>
+        <div id="reviewHint" class="hint">Отзывы могут оставлять пользователи Telegram.</div>
+      </div>
+      <div id="reviewsList" class="reviews"></div>
+    </section>
+
+    <section id="admin" class="page">
+      <div class="section-head"><h2>Панель администратора</h2></div>
+      <div class="panel">
+        <h3>Добавить товар</h3>
+        <label>Название товара<input id="newTitle" maxlength="100" placeholder="Например, Наушники"></label>
+        <label>Описание и цена<textarea id="newDescription" maxlength="2000" placeholder="Описание товара. Цена: 2 990 ₽"></textarea></label>
+        <label>Фотография товара<input id="newPhoto" type="file" accept="image/png,image/jpeg,image/webp"></label>
+        <button id="addProduct" class="primary">Опубликовать товар</button>
+        <div id="adminHint" class="hint">Название, описание с ценой и фото увидят все посетители.</div>
+      </div>
+      <div class="section-head"><h2>Мои товары</h2></div>
+      <div id="adminProducts" class="admin-list"></div>
+      <div class="section-head"><h2>Удаление отзывов</h2></div>
+      <div id="adminReviews" class="admin-list"></div>
+    </section>
+  </main>
+  <div id="detailOverlay" class="overlay hidden">
+    <article class="detail-card">
+      <button id="closeDetail" class="close-detail" aria-label="Закрыть">×</button>
+      <img id="detailImage" alt="">
+      <div class="detail-content">
+        <h2 id="detailTitle"></h2>
+        <p id="detailDescription"></p>
+        <button id="detailBuy" class="primary">Купить</button>
+      </div>
+    </article>
+  </div>
+  <div id="toast" class="toast"></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
