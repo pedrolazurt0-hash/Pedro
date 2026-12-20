@@ -1,6 +1,7 @@
 const tg = window.Telegram?.WebApp;
 tg?.ready(); tg?.expand();
 const initData = tg?.initData || "";
+console.log("Есть ли Telegram initData:", !!initData);
 const headers = {"X-Telegram-Init-Data": initData};
 let isAdmin = false, products = [], reviews = [], seller = "";
 const $ = id => document.getElementById(id);
