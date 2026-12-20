@@ -72,10 +72,9 @@ async function init(){
     if(initData){
       try{
         const user=await api("/api/admin-check");
-        alert("Проверка администратора: " + JSON.stringify(user));
         isAdmin=!!user.admin;
       }catch(e){
-        alert("Ошибка проверки: " + e.message);
+        isAdmin = false;
       }
     }
 
