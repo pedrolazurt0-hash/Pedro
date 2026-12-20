@@ -64,14 +64,30 @@ $("addProduct").addEventListener("click",async()=>{
   try{await api("/api/products",{method:"POST",body:form});$("newTitle").value="";$("newDescription").value="";$("newPhoto").value="";await loadProducts();toast("Товар опубликован!")}
   catch(e){toast(e.message)}
 });
+
 async function init(){
   try{
-    const config=await api("/api/config");seller=(config.seller_username||"").replace(/^@/,"");
+    const config=await api("/api/config");
+    seller=(config.seller_username||"").replace(/^@/,"");
+
     if(initData){
-      try{const user=await api("/api/admin-check");isAdmin=!!user.admin}catch{}
+      try{
+        const user=await api("/api/admin-check");
+        alert("Проверка администратора: " + JSON.stringify(user));
+        isAdmin=!!user.admin;
+      }catch(e){
+        alert("Ошибка проверки: " + e.message);
+      }
     }
-    if(isAdmin){$("adminTab").classList.remove("hidden")}
+
+    if(isAdmin){
+      $("adminTab").classList.remove("hidden");
+    }
+
     await Promise.all([loadProducts(),loadReviews()]);
-  }catch(e){$("products").innerHTML=`<div class="empty">${safe(e.message)}</div>`}
+  }catch(e){
+    $("products").innerHTML=`<div class="empty">${safe(e.message)}</div>`;
+  }
 }
 init();
+
